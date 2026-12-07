@@ -19,7 +19,7 @@ Static site deployed on Vercel from the `main` branch. No build step: Vercel ser
 
 ## Hexclave (sign-in, emails, analytics)
 - `hexclave.config.ts` – Hexclave settings (apps, sign-in methods). Synced to the local dev project by `npm run dev`.
-- `hexclave/client.js` – loaded by every page; starts analytics (page views, clicks, session replays) and exposes `globalThis.hexclaveClientApp`. Add `<script type="module" src="/hexclave/client.js"></script>` to any new page.
+- `hexclave/client.js` – loaded by every page except `bornomala.html` (kids game, deliberately not tracked); starts analytics (page views, clicks, session replays) and exposes `globalThis.hexclaveClientApp`. Add `<script type="module" src="/hexclave/client.js"></script>` to any new page.
 - `hexclave/env.js` – public project ID for the live site (cloud project "3Beans", 43f34f62-…). Empty = Hexclave off.
 - Trusted sign-in domains (3beans.co.uk, www, branch previews) are set per environment on the cloud project, not in `hexclave.config.ts`.
 - Push config changes with `npx hexclave config push --cloud-project-id <id> --config-file ./hexclave.config.ts` (pull and compare first).
