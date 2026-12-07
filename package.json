@@ -1,0 +1,12 @@
+{
+  "name": "3beans-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "hexclave dev --config-file ./hexclave.config.ts -- npm run dev:inner",
+    "dev:inner": "node scripts/dev-server.mjs"
+  },
+  "devDependencies": {
+    "@hexclave/cli": "^1.0.139"
+  }
+}

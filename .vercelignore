@@ -1,0 +1,7 @@
+# Local tooling only. Keeping package.json out means Vercel still serves the site as plain files, with no install or build.
+node_modules
+package.json
+package-lock.json
+hexclave.config.ts
+scripts
+AGENTS.md

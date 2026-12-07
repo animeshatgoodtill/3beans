@@ -16,3 +16,10 @@ Static site deployed on Vercel from the `main` branch. No build step: Vercel ser
 - Never say where leads come from. Listing POS systems we support is fine.
 - No made-up testimonials, client logos, certifications or partner badges. Add them only when real.
 - Plain, simple English; UK spelling.
+
+## Hexclave (sign-in, emails, analytics)
+- `hexclave.config.ts` – Hexclave settings (apps, sign-in methods). Synced to the local dev project by `npm run dev`.
+- `hexclave/client.js` – loaded by every page; starts analytics (page views, clicks, session replays) and exposes `globalThis.hexclaveClientApp`. Add `<script type="module" src="/hexclave/client.js"></script>` to any new page.
+- `hexclave/env.js` – public project ID for the live site. Empty = Hexclave off on the live site.
+- Local: `npm install`, then `npm run dev` (http://localhost:3000). It fills `env.js` from the dev project automatically.
+- `.vercelignore` keeps `package.json` and tooling out of the deploy, so Vercel still serves plain files with no build.
